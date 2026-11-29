@@ -9,9 +9,21 @@ export const toolCategories: ToolCategory[] = [
     category: 'Hardware',
     items: [
       {
-        name: 'MacBook Pro 16" (2019)',
+        name: 'MacBook Pro (16-inch, 2021)',
         description:
-          'Intel Core i7, 16GB RAM, 512GB SSD. Reliable workhorse for development. Planning upgrade to M-series for improved build times.'
+          '' +
+          '10-core CPU with 8 performance cores and 2 efficiency cores\n' +
+          '\n' +
+          '16-core GPU\n' +
+          '\n' +
+          '16-core Neural Engine\n' +
+          '\n' +
+          '200GB/s memory bandwidth\n' +
+          '\n' +
+          'Media engine\n' +
+          '\n' +
+          'Hardware-accelerated H.264, HEVC, ProRes, and ProRes RAW\n' +
+          '\n'
       },
       {
         name: 'HP EliteBook 840 G8',
@@ -49,7 +61,8 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'IntelliJ IDEA',
-        description: 'JVM-based development and backend services. Robust debugging and profiling capabilities.'
+        description:
+          'JVM-based development and backend services. Robust debugging and profiling capabilities.'
       },
       {
         name: 'iTerm2 + Zsh',
@@ -63,7 +76,8 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Postman',
-        description: 'API development and testing. Essential for designing and debugging REST endpoints.'
+        description:
+          'API development and testing. Essential for designing and debugging REST endpoints.'
       }
     ]
   },
@@ -81,8 +95,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Notion',
-        description:
-          'Knowledge management, technical documentation, and project planning.'
+        description: 'Knowledge management, technical documentation, and project planning.'
       },
       {
         name: 'ClickUp',

@@ -12,6 +12,10 @@ export interface Experience {
   period: string;
   url?: string;
   product?: string;
+  /** One-line description of the company, from the CV. */
+  about?: string;
+  /** Work arrangement, e.g. "Remote" or "Lagos, Hybrid". */
+  location?: string;
   highlights?: string[];
 }
 
@@ -47,6 +51,8 @@ export interface ProjectMetric {
 export interface Project {
   slug: string;
   title: string;
+  /** One short line for the compact home-page list. Falls back to `category`. */
+  tagline?: string;
   description: string;
   impact: string;
   techStack: string[];
@@ -144,4 +150,34 @@ export interface BlueprintDef {
   edges: BlueprintEdge[];
   /** Wide layout for tablet and up, narrow layout for phones. */
   layouts: { wide: BlueprintLayout; narrow: BlueprintLayout };
+}
+
+export interface FocusGroup {
+  /** Decorative emoji shown before the label. */
+  icon: string;
+  label: string;
+  items: string[];
+}
+
+export interface Recommendation {
+  name: string;
+  /** Their headline as shown on LinkedIn. */
+  title: string;
+  /** How they know Isaac, e.g. "Teammate at Microverse". */
+  context: string;
+  /** YYYY-MM the recommendation was written. */
+  date: string;
+  quote: string;
+}
+
+export type LogKind = 'role' | 'ship' | 'write' | 'learn';
+
+export interface LogEntry {
+  /** YYYY-MM, or YYYY when only the year is known. */
+  date: string;
+  text: string;
+  kind: LogKind;
+  href?: string;
+  /** Marks the ongoing entry; gets the live signal dot. */
+  current?: boolean;
 }
