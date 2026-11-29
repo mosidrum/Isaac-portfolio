@@ -4,8 +4,10 @@ import {
   Capabilities,
   RecentWork,
   Experience,
+  Recommendations,
+  Writing,
+  Log,
   HowIWork,
-  Contact,
   Reveal
 } from '@/components';
 
@@ -20,16 +22,22 @@ const Home = () => (
       <RecentWork />
     </Reveal>
     <Reveal>
-      <Experience />
-    </Reveal>
-    <Reveal>
-      <HowIWork />
-    </Reveal>
-    <Reveal>
       <Capabilities />
     </Reveal>
     <Reveal>
-      <Contact />
+      <Experience />
+    </Reveal>
+    <Reveal>
+      <Recommendations />
+    </Reveal>
+    <Reveal>
+      <Writing />
+    </Reveal>
+    <Reveal>
+      <Log />
+    </Reveal>
+    <Reveal>
+      <HowIWork />
     </Reveal>
   </>
 );
