@@ -3,7 +3,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { calendlyUrl, email, githubUrl, linkedinUrl, projects, resumeUrl } from '@/data';
+import {
+  calendlyUrl,
+  email,
+  githubUrl,
+  linkedinUrl,
+  projects,
+  recommendations,
+  resumeUrl
+} from '@/data';
 import { ask } from '@/lib/ask';
 import { toggleTheme } from '@/lib/theme';
 import type { BlogMeta } from '@/lib/blog';
@@ -54,8 +62,11 @@ export const CommandPalette = ({ posts }: { posts: BlogMeta[] }) => {
     const pages: Item[] = [
       ['Home', '/'],
       ['Work', '/projects'],
+      ['Focus areas', '/#focus'],
       ['Experience', '/#experience'],
+      ...(recommendations.length > 0 ? [['Recommendations', '/#recommendations']] : []),
       ['Writing', '/blogs'],
+      ['Log (career timeline)', '/#log'],
       ['Tools I use', '/uses'],
       ['Résumé (on this site)', '/resume'],
       ['Contact', '/#contact']
@@ -104,7 +115,7 @@ export const CommandPalette = ({ posts }: { posts: BlogMeta[] }) => {
         }
       },
       { id: 'act-call', group: 'Actions', label: 'Book a call', hint: 'Calendly', run: external(calendlyUrl) },
-      { id: 'act-cv', group: 'Actions', label: 'Download résumé (PDF)', hint: 'Google Drive', run: external(resumeUrl) },
+      { id: 'act-cv', group: 'Actions', label: 'Download résumé (PDF)', hint: 'PDF', run: external(resumeUrl) },
       { id: 'act-gh', group: 'Actions', label: 'GitHub', hint: 'mosidrum', run: external(githubUrl) },
       { id: 'act-li', group: 'Actions', label: 'LinkedIn', run: external(linkedinUrl) },
       {

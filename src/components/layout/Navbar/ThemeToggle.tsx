@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Moon, Sun } from 'lucide-react';
 import { getTheme, toggleTheme, type Theme } from '@/lib/theme';
-import styles from './Navbar.module.css';
+import styles from './ThemeToggle.module.css';
 
+/** Fixed bottom-left light/dark switch. */
 export const ThemeToggle = () => {
   const [theme, setThemeState] = useState<Theme | null>(null);
 
@@ -12,15 +12,20 @@ export const ThemeToggle = () => {
     setThemeState(getTheme());
   }, []);
 
+  const label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+
   return (
     <button
       type="button"
-      className={`${styles.iconBtn} ${styles.themeToggle}`}
+      className={styles.toggle}
       onClick={() => setThemeState(toggleTheme())}
-      aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+      aria-label={label}
+      title={label}
     >
-      {theme === 'light' ? <Moon size={16} /> : null}
-      {theme === 'dark' ? <Sun size={16} /> : null}
+      <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.icon}>
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M12 2.5a9.5 9.5 0 0 0 0 19Z" className={styles.half} />
+      </svg>
     </button>
   );
 };
