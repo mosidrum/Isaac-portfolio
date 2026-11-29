@@ -3,41 +3,44 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, Search, X } from 'lucide-react';
-import { navItems } from '@/data';
+import { Github, Linkedin, Mail, Search, Send, X } from 'lucide-react';
+import { email, githubUrl, linkedinUrl, navItems } from '@/data';
 import { LiveClock } from './LiveClock';
 import { ScrollProgress } from './ScrollProgress';
-import { ThemeToggle } from './ThemeToggle';
 import styles from './Navbar.module.css';
+
+const Logo = ({ onClick }: { onClick?: () => void }) => (
+  <Link href="/" className={styles.logo} aria-label="Home, Isaac Ayodele" onClick={onClick}>
+    <span className={styles.logoMark} aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M7 8.5 10.5 12 7 15.5M12.5 16h4.5" />
+      </svg>
+    </span>
+    <span className={styles.logoText}>isaac</span>
+  </Link>
+);
+
+const socials = [
+  { label: 'GitHub', href: githubUrl, Icon: Github },
+  { label: 'LinkedIn', href: linkedinUrl, Icon: Linkedin },
+  { label: 'Email', href: `mailto:${email}`, Icon: Mail }
+];
 
 export const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
-  const [inExperience, setInExperience] = useState(false);
-  const isActive = (href: string) => {
-    if (href.includes('#')) {
-      return pathname === '/' && href === '/#experience' && inExperience;
-    }
-    return pathname === href || pathname.startsWith(`${href}/`);
-  };
 
   useEffect(() => {
-    const target = pathname === '/' ? document.querySelector('#experience') : null;
-    if (!target) {
-      setInExperience(false);
-      return () => {};
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => setInExperience(entry.isIntersecting),
-      { rootMargin: '-40% 0px -50% 0px' }
-    );
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [pathname]);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     closeMenu();
@@ -53,7 +56,7 @@ export const Navbar = () => {
     const focusable = [
       ...(root?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? [])
     ];
-    focusable?.[0]?.focus();
+    focusable[0]?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -87,91 +90,124 @@ export const Navbar = () => {
   }, [isMenuOpen]);
 
   return (
-    <header className={styles.header}>
-      <nav className={styles.nav} aria-label="Primary">
-        <Link href="/" className={styles.logo} aria-label="Home — Isaac Ayodele">
-          isaac<span className={styles.logoDot}>.</span>ayodele
-        </Link>
+    <>
+      <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
+        <nav className={styles.nav} aria-label="Primary">
+          <Logo />
 
-        <ul className={styles.navLinks}>
-          {navItems.map(({ label, href }) => (
-            <li key={href}>
-              <Link
-                href={href}
-                className={`${styles.navLink} ${isActive(href) ? styles.active : ''}`}
-                aria-current={isActive(href) ? 'page' : undefined}
+          <ul className={styles.socials} aria-label="Elsewhere">
+            {socials.map(({ label, href, Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className={styles.socialLink}
+                  aria-label={label}
+                  title={label}
+                >
+                  <Icon size={19} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+            <li className={styles.pillDivider} aria-hidden="true" />
+            <li>
+              <button
+                type="button"
+                className={styles.socialLink}
+                onClick={() => globalThis.dispatchEvent(new Event('open-command-palette'))}
+                aria-label="Search or ask (⌘K)"
+                title="Search or ask (⌘K)"
               >
-                {label}
-              </Link>
+                <Search size={18} aria-hidden="true" />
+              </button>
             </li>
-          ))}
-        </ul>
-
-        <LiveClock />
-
-        <div className={styles.actions}>
-          <button
-            type="button"
-            className={styles.paletteBtn}
-            onClick={() => globalThis.dispatchEvent(new Event('open-command-palette'))}
-            aria-label="Open command palette"
-          >
-            <Search size={15} aria-hidden="true" />
-            <span className={styles.kbd}>⌘K</span>
-          </button>
-          <ThemeToggle />
-          <Link href="/#contact" className={`${styles.hireBtn} cta-glow`}>
-            Hire me
-          </Link>
+          </ul>
 
           <button
             ref={toggleRef}
-            onClick={() => setIsMenuOpen((open) => !open)}
-            className={styles.menuToggle}
-            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            type="button"
+            onClick={() => setIsMenuOpen(true)}
+            className={styles.burger}
+            aria-label="Open menu"
             aria-expanded={isMenuOpen}
-            aria-controls="mobile-nav"
+            aria-controls="site-menu"
           >
-            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            <span />
+            <span />
           </button>
-        </div>
-      </nav>
+        </nav>
+        <ScrollProgress />
+      </header>
 
       {isMenuOpen && (
         <div
-          id="mobile-nav"
+          id="site-menu"
           ref={menuRef}
-          className={styles.mobileMenu}
+          className={styles.menu}
           role="dialog"
           aria-modal="true"
-          aria-label="Mobile navigation"
+          aria-label="Site menu"
         >
-          <ul className={styles.mobileNavLinks}>
-            {navItems.map(({ label, href }) => (
-              <li key={href}>
-                <Link
-                  href={href}
-                  className={`${styles.mobileNavLink} ${isActive(href) ? styles.active : ''}`}
-                  aria-current={isActive(href) ? 'page' : undefined}
-                  onClick={closeMenu}
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link
-                href="/#contact"
-                className={`${styles.mobileHireBtn} cta-glow`}
-                onClick={closeMenu}
+          <div className={styles.menuInner}>
+            <div className={styles.menuTop}>
+              <Logo onClick={closeMenu} />
+
+              <div className={styles.status}>
+                <LiveClock />
+                <p className={styles.statusLine}>
+                  <span className={styles.statusDot} aria-hidden="true" />
+                  Available <strong>now</strong>
+                </p>
+                <a href={`mailto:${email}`} className={`${styles.statusLine} ${styles.statusLink}`}>
+                  <Send size={14} aria-hidden="true" />
+                  <strong>{email}</strong>
+                </a>
+              </div>
+
+              <button
+                type="button"
+                className={styles.close}
+                onClick={() => {
+                  closeMenu();
+                  toggleRef.current?.focus();
+                }}
+                aria-label="Close menu"
               >
-                Hire me
-              </Link>
-            </li>
-          </ul>
+                <X size={34} strokeWidth={1.6} aria-hidden="true" />
+              </button>
+            </div>
+
+            <ul className={styles.bigLinks}>
+              {navItems.map(({ label, href }, i) => (
+                <li key={href} style={{ animationDelay: `${60 + i * 55}ms` }}>
+                  <Link href={href} className={styles.bigLink} onClick={closeMenu}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className={styles.menuContact}>
+              <p className={styles.menuContactLabel}>Contact</p>
+              <ul>
+                <li>
+                  <a href={githubUrl} target="_blank" rel="noopener noreferrer">
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${email}`}>{email}</a>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       )}
-      <ScrollProgress />
-    </header>
+    </>
   );
 };
