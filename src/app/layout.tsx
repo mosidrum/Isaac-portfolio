@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-/* eslint-disable camelcase -- Next.js font exports use the family name with underscores. */
-import { Space_Grotesk, Space_Mono, DM_Sans, Instrument_Serif } from 'next/font/google';
-/* eslint-enable camelcase */
-import { Navbar, Footer, CommandPalette } from '@/components';
+import localFont from 'next/font/local';
+import { Navbar, Footer, CommandPalette, ResumeBadge, ThemeToggle } from '@/components';
 import { getAllPosts } from '@/lib/blog';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
@@ -17,39 +15,32 @@ import {
 } from '@/data';
 import './globals.css';
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--space-grotesk',
+/* Self-hosted variable fonts (OFL). No network fetch at build time. */
+const display = localFont({
+  src: '../assets/fonts/bricolage-latin.woff2',
+  weight: '200 800',
+  variable: '--font-display-face',
   display: 'swap'
 });
 
-const spaceMono = Space_Mono({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--space-mono',
+const inter = localFont({
+  src: '../assets/fonts/inter-latin.woff2',
+  weight: '100 900',
+  variable: '--font-text-face',
   display: 'swap'
 });
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--dm-sans',
-  display: 'swap'
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: 'italic',
-  variable: '--instrument-serif',
+const mono = localFont({
+  src: '../assets/fonts/jetbrains-mono-latin.woff2',
+  weight: '100 800',
+  variable: '--font-code-face',
   display: 'swap'
 });
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#070b14' },
-    { media: '(prefers-color-scheme: light)', color: '#f3efe6' }
+    { media: '(prefers-color-scheme: dark)', color: '#12100e' },
+    { media: '(prefers-color-scheme: light)', color: '#faf7f2' }
   ],
   colorScheme: 'dark light'
 };
@@ -131,7 +122,7 @@ const themeScript =
 const RootLayout = ({ children }: { children: ReactNode }) => (
   <html
     lang="en"
-    className={`${spaceGrotesk.variable} ${spaceMono.variable} ${dmSans.variable} ${instrumentSerif.variable}`}
+    className={`${display.variable} ${inter.variable} ${mono.variable}`}
     suppressHydrationWarning
   >
     <head>
@@ -150,6 +141,8 @@ const RootLayout = ({ children }: { children: ReactNode }) => (
       <CommandPalette posts={getAllPosts()} />
       <main id="main">{children}</main>
       <Footer />
+      <ThemeToggle />
+      <ResumeBadge />
     </body>
   </html>
 );

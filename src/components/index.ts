@@ -4,10 +4,19 @@
  */
 
 // Layout components
-export { Navbar, Footer, CommandPalette } from './layout';
+export { Navbar, Footer, CommandPalette, ThemeToggle } from './layout';
 
 // Page sections
-export { Hero, Experience, RecentWork, Capabilities, HowIWork, Contact } from './sections';
+export {
+  Hero,
+  Experience,
+  RecentWork,
+  Capabilities,
+  HowIWork,
+  Recommendations,
+  Writing,
+  Log
+} from './sections';
 
 // UI components
-export { Blueprint, Reveal, SectionHead } from './ui';
+export { Blueprint, Reveal, SectionHead, ResumeBadge } from './ui';
