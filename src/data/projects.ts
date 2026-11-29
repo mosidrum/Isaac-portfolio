@@ -12,6 +12,7 @@ export const projects: Project[] = [
     slug: 'sage-grey-banking',
     blueprint: 'sage-grey-banking',
     title: 'Internet banking at Sage Grey',
+    tagline: 'Internet banking app with a NestJS BFF layer',
     description:
       'Leading delivery of an internet banking application, and the design of a NestJS Backend-for-Frontend that sits in front of a core banking service.',
     impact:
@@ -57,8 +58,9 @@ export const projects: Project[] = [
       { value: 'Beta', label: 'Social Growth Manager live' }
     ],
     title: 'Relaystack',
+    tagline: 'Skill-based AI agents on WhatsApp and Telegram',
     description:
-      'Contributed as a full-stack engineer on a three-person team building AI operators that execute multi-step work instead of stopping at chatbot replies.',
+      'AI execution platform that turns natural-language goals into real outcomes through skill-based agents for lead generation, social growth and career coaching, on WhatsApp and Telegram. I engineered the skill routing and persistent memory.',
     impact:
       'Helped ship operator experiences for social growth, lead generation, and career workflows, with Social Growth Manager live in public beta.',
     techStack: ['TypeScript', 'Node.js', 'React', 'Redis', 'PostgreSQL', 'OpenAI API', 'Zod'],
@@ -126,11 +128,12 @@ export const projects: Project[] = [
       { value: 'Live', label: 'auxhr.com, used by the hiring team' }
     ],
     title: 'AuxHR',
+    tagline: 'AI recruitment platform, live at auxhr.com',
     description:
-      'Returned to an abandoned hiring platform at Salesplat, stabilised the frontend, and rebuilt recruiter workflows until the product could be used for hiring again.',
+      'AI-powered recruitment platform with personalised interview question generation and AI candidate recommendations. I returned to the abandoned frontend, stabilised it and rebuilt the recruiter workflows.',
     impact:
       'AuxHR is live at auxhr.com and is the hiring product Salesplat markets today. The hiring team now uses it operationally.',
-    techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Material UI', 'Sass', 'Redux'],
+    techStack: ['React', 'TypeScript', 'OpenAI API', 'DigitalOcean', 'Vite', 'Tailwind CSS', 'Redux'],
     liveUrl: 'https://auxhr.com',
     logo: auxhrLogo,
     cardImage: auxhrSiteImage,
@@ -202,8 +205,9 @@ export const projects: Project[] = [
       { value: '2', label: 'app stores shipped' }
     ],
     title: 'Lampstand',
+    tagline: 'Cross-platform reading app, live on iOS and Android',
     description:
-      'Full-stack work on a personal-growth reading app: unblocked release-critical features and shipped to the App Store and Play Store.',
+      'Cross-platform reading app with book management, secure file downloads and reading-progress tracking, built in a shared monorepo with a Storybook component library.',
     impact:
       'The app is live on iOS and Android. Release-blocking reader work, shared UI patterns, and reading telemetry made it possible to ship.',
     techStack: ['React Native', 'TypeScript', 'PostgreSQL', 'Expo', 'Docker', 'TypeORM', 'Express'],
@@ -265,12 +269,14 @@ export const projects: Project[] = [
     slug: 'codepop',
     blueprint: 'codepop',
     title: 'CodePop',
+    tagline: 'AI tool for code explanation, debugging and generation',
     description:
-      'A solo AI code intelligence platform: real-time code explanation, debugging assistance, and algorithm generation, built on OpenAI tool calling with context-aware prompts.',
+      'Full-stack AI developer tool for real-time code explanation, debugging help and algorithm generation, built on OpenAI tool calling with context-aware prompts behind a REST API.',
     impact:
       'A working AI workflow for explanation, debugging, and generation — useful as a product experiment, not a claim about industry-wide productivity.',
     techStack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'Express', 'OpenAI API', 'Vercel'],
     liveUrl: 'https://codepop-one.vercel.app/',
+    featured: true,
     role: 'Solo builder',
     timeline: '2025',
     category: 'Web · AI',

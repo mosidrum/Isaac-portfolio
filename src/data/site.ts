@@ -3,9 +3,14 @@ export const siteName = 'Isaac Ayodele';
 export const email = 'mosiokanga@gmail.com';
 export const githubUrl = 'https://github.com/mosidrum';
 export const linkedinUrl = 'https://www.linkedin.com/in/mosidrum';
-export const siteTitle = 'Full-Stack Engineer · AI Agents';
+export const siteTitle = 'Full-Stack Software Engineer';
 export const siteDescription =
-  'Full-stack engineer with 5+ years shipping production web and mobile products. I build AI agent systems, and the APIs and interfaces around them, in React, Next.js, Node.js and NestJS.';
+  'Full-stack software engineer with 5+ years shipping production web and mobile apps. Currently leading an internet banking product and its NestJS Backend-for-Frontend; previously built AI agent systems at Relaystack. React, Next.js, Node.js, TypeScript.';
 export const location = 'Nigeria (remote-first)';
 /** Bump when site content changes meaningfully. Used for sitemap lastModified. */
 export const siteLastUpdated = '2026-10-17';
+/** Shown in the hero status chip and the navbar clock. */
+export const availability = 'Open to remote roles';
+export const country = 'Nigeria';
+export const timeZone = 'Africa/Lagos';
+export const timeZoneLabel = 'NG · WAT';

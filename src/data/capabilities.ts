@@ -1,40 +1,66 @@
-import type { CapabilityGroup } from './types';
+import type { CapabilityGroup, FocusGroup } from './types';
 
 export const capabilities: CapabilityGroup[] = [
-  {
-    area: 'AI & LLM',
-    items: [
-      'OpenAI API, tool calling, MCP',
-      'AI agents and skill routing',
-      'RAG workflows, pgvector, semantic search',
-      'Agent memory with Redis and Postgres'
-    ]
-  },
-  {
-    area: 'Backend & data',
-    items: [
-      'Node.js, Express, NestJS (BFF)',
-      'PostgreSQL, Redis, MongoDB, MySQL',
-      'REST, GraphQL, WebSockets',
-      'Prisma, TypeORM, JWT, RBAC'
-    ]
-  },
   {
     area: 'Frontend',
     items: [
       'React, Next.js, TypeScript',
-      'React Native, Expo',
-      'Tailwind, CSS Modules, Storybook',
-      'React Query, Redux, Zustand'
+      'Tailwind CSS, Storybook',
+      'Redux, Zustand, React Hook Form',
+      'React Native'
     ]
   },
   {
-    area: 'Delivery',
+    area: 'Backend',
+    items: [
+      'Node.js, Express, NestJS',
+      'PostgreSQL, Redis, MongoDB, MySQL',
+      'REST APIs, GraphQL, WebSockets',
+      'Prisma, TypeORM'
+    ]
+  },
+  {
+    area: 'AI & LLM',
+    items: [
+      'OpenAI API, prompt engineering',
+      'AI agents, tool calling, MCP',
+      'RAG workflows, pgvector, semantic search'
+    ]
+  },
+  {
+    area: 'DevOps & quality',
     items: [
       'Docker, AWS (S3, EC2, RDS), Vercel',
-      'GitLab CI, GitHub Actions',
-      'Jest, Vitest, Cypress',
-      'Monorepos, shared contracts, accessibility'
+      'GitLab CI, GitHub Actions, Git',
+      'Jest, Cypress, Vitest'
+    ]
+  }
+];
+
+/** Two-tier focus summary shown above the full stack lists. */
+export const focusAreas: FocusGroup[] = [
+  {
+    icon: '🧭',
+    label: 'Core focus',
+    items: [
+      'Backend-for-Frontend and API design',
+      'AI agents and skill routing',
+      'Agent memory with Redis and Postgres',
+      'OpenAI tool calling and MCP',
+      'React and React Native frontends',
+      'Product delivery and planning'
+    ]
+  },
+  {
+    icon: '🌍',
+    label: 'Applied domains',
+    items: [
+      'Fintech and core banking',
+      'AI agents for growth and careers',
+      'AI-powered hiring',
+      'Reading apps and job boards',
+      'Developer tools',
+      'Edtech dashboards'
     ]
   }
 ];

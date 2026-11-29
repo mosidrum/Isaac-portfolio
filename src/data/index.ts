@@ -13,3 +13,5 @@ export * from './site';
 export * from './capabilities';
 export * from './blueprints';
 export * from './runs';
+export * from './recommendations';
+export * from './log';
