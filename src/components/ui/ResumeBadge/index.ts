@@ -1,0 +1,1 @@
+export { ResumeBadge } from './ResumeBadge';

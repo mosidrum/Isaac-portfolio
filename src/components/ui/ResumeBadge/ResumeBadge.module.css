@@ -1,0 +1,120 @@
+.badge {
+  --size: 5rem;
+
+  position: fixed;
+  right: 0.5rem;
+  bottom: 0.75rem;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.badge:hover {
+  transform: scale(1.08);
+}
+
+.badge:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.stack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: turn 18s linear infinite;
+}
+
+.stack circle {
+  fill: var(--cv-fill);
+  stroke: var(--cv-stroke);
+  stroke-width: 0.8;
+  transition: fill 0.3s ease;
+}
+
+.badge:hover circle {
+  fill: var(--cv-fill-hover);
+}
+
+.arrow {
+  position: absolute;
+  top: -24%;
+  left: 50%;
+  width: 0.7rem;
+  height: 56%;
+  transform: translateX(-50%);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s ease;
+}
+
+.badge:hover .arrow {
+  transform: translate(-50%, 10%);
+}
+
+.label {
+  position: relative;
+  margin-top: 26%;
+  font-family: var(--font-label), sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 640px) {
+  .badge {
+    --size: 7rem;
+
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+
+  .label {
+    font-size: 1.15rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .badge {
+    right: 2.5rem;
+    bottom: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack {
+    animation: none;
+  }
+
+  .badge:hover {
+    transform: none;
+  }
+
+  .badge:hover .arrow {
+    transform: translateX(-50%);
+  }
+}
+
+@media print {
+  .badge {
+    display: none;
+  }
+}
