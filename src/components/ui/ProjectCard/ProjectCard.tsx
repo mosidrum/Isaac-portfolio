@@ -76,6 +76,16 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
         </h3>
 
         <p className={styles.description}>{project.description}</p>
+        {project.metrics && project.metrics.length > 0 && (
+          <dl className={styles.facts}>
+            {project.metrics.slice(0, 2).map((metric) => (
+              <div key={metric.label} className={styles.fact}>
+                <dt className={styles.factValue}>{metric.value}</dt>
+                <dd className={styles.factLabel}>{metric.label}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         <p className={styles.roleLine}>
           {[project.role, project.timeline].filter(Boolean).join(' · ')}
         </p>

@@ -5,7 +5,7 @@
 .frame {
   position: relative;
   border: 1px solid var(--border-strong);
-  border-radius: 4px;
+  border-radius: var(--r-lg);
   background:
     linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
     linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
@@ -65,9 +65,9 @@
   position: absolute;
   top: 0.8rem;
   left: 1rem;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-label), sans-serif;
   font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--faint);
 }
@@ -131,7 +131,7 @@
 }
 
 .sub {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-label), sans-serif;
   font-size: 9.5px;
   fill: var(--faint);
   pointer-events: none;
