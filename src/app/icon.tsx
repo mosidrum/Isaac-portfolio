@@ -13,10 +13,10 @@ const Icon = () =>
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#000000',
-          color: '#5b8ef4',
+          background: '#f4b609',
+          color: '#1a1405',
           fontSize: 34,
-          fontWeight: 700,
+          fontWeight: 800,
           borderRadius: 12
         }}
       >
