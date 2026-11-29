@@ -6,7 +6,7 @@ export const ogContentType = 'image/png';
 
 const loadFont = async (): Promise<ArrayBuffer | null> => {
   try {
-    const cssResponse = await fetch('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700', {
+    const cssResponse = await fetch('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800', {
       headers: {
         // An old user agent makes Google Fonts return TTF/WOFF, which satori can parse (not WOFF2).
         'User-Agent':
@@ -42,18 +42,17 @@ export const renderOg = async ({ eyebrow, title, subtitle }: OgInput) => {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#05070a',
+          background: '#12100e',
           padding: '64px 72px',
-          fontFamily: font ? '"Space Grotesk"' : 'sans-serif'
+          fontFamily: font ? '"Bricolage Grotesque"' : 'sans-serif'
         }}
       >
         <div
           style={{
             display: 'flex',
             fontSize: 22,
-            letterSpacing: '0.14em',
-            textTransform: 'uppercase',
-            color: '#5b8ef4'
+            letterSpacing: '0.02em',
+            color: '#f4b609'
           }}
         >
           {eyebrow}
@@ -67,7 +66,7 @@ export const renderOg = async ({ eyebrow, title, subtitle }: OgInput) => {
               fontWeight: 700,
               letterSpacing: '-0.04em',
               lineHeight: 1.05,
-              color: '#ffffff'
+              color: '#f3eee7'
             }}
           >
             {title}
@@ -77,7 +76,7 @@ export const renderOg = async ({ eyebrow, title, subtitle }: OgInput) => {
               display: 'flex',
               fontSize: 30,
               lineHeight: 1.45,
-              color: '#9aa4ad',
+              color: '#b5aea5',
               maxWidth: 940
             }}
           >
@@ -90,10 +89,10 @@ export const renderOg = async ({ eyebrow, title, subtitle }: OgInput) => {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            borderTop: '1px solid rgba(255,255,255,0.12)',
+            borderTop: '1px solid rgba(237,229,218,0.14)',
             paddingTop: 24,
             fontSize: 22,
-            color: '#7d8a93'
+            color: '#8a8279'
           }}
         >
           <div style={{ display: 'flex' }}>{siteUrl.replace(/^https?:\/\//, '')}</div>
@@ -103,7 +102,7 @@ export const renderOg = async ({ eyebrow, title, subtitle }: OgInput) => {
     ),
     {
       ...ogSize,
-      fonts: font ? [{ name: 'Space Grotesk', data: font, weight: 700 }] : undefined
+      fonts: font ? [{ name: 'Bricolage Grotesque', data: font, weight: 800 }] : undefined
     }
   );
 };
