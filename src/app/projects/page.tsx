@@ -15,7 +15,7 @@ const ProjectsPage = () => (
     <div className={styles.inner}>
       <p className="sheet-label">Work</p>
       <h1 className={styles.headline}>
-        Systems I have built <span className="serif">and shipped.</span>
+        Things I&rsquo;ve built <span className="serif">and shipped.</span>
       </h1>
       <p className={styles.intro}>
         Featured case studies first, then supporting work. Earlier practice projects live in the
