@@ -10,78 +10,61 @@
 
 .list {
   list-style: none;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  gap: 1rem;
 }
 
 .entry {
   display: grid;
-  grid-template-columns: 11rem 1.5rem minmax(0, 1fr);
-  column-gap: 1.5rem;
-  padding-bottom: 3rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.6rem;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease;
+}
+
+.entry:first-child {
+  border-color: color-mix(in srgb, var(--signal) 45%, transparent);
+  box-shadow: 0 0 0 4px var(--signal-dim);
+}
+
+.entry:hover {
+  border-color: var(--border-strong);
 }
 
 .when {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.5rem;
-  padding-top: 0.35rem;
-  text-align: right;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 .period {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-family: var(--font-label), sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .current {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-label), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--on-signal);
   background: var(--signal);
-  border-radius: 2px;
-  padding: 0.15rem 0.45rem;
+  border-radius: var(--r-pill);
+  padding: 0.15rem 0.6rem;
 }
 
-.rail {
-  position: relative;
-  display: flex;
-  justify-content: center;
-}
-
-.rail::before {
-  content: '';
-  position: absolute;
-  top: 0.55rem;
-  bottom: -3rem;
-  width: 1px;
-  background: var(--border-strong);
-}
-
-.railLast::before {
-  display: none;
-}
-
-.node {
-  position: relative;
-  z-index: 1;
-  width: 11px;
-  height: 11px;
-  margin-top: 0.5rem;
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  background: var(--bg);
-}
-
+/* The old vertical rail is not part of this design. */
+.rail,
+.railLast,
+.node,
 .nodeCurrent {
-  border-color: var(--signal);
-  background: var(--signal);
-  box-shadow: 0 0 0 4px var(--signal-dim);
+  display: none;
 }
 
 .content {
@@ -91,69 +74,74 @@
 .companyLink {
   display: inline-flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.85rem;
+  color: inherit;
   text-decoration: none;
-  margin-bottom: 1rem;
 }
 
-.logo {
-  border-radius: 6px;
+.logo,
+.logoFallback {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--r-md);
+  object-fit: contain;
+  background: #fff;
   border: 1px solid var(--border);
-  background: var(--surface);
-  object-fit: cover;
 }
 
 .logoFallback {
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
+  display: grid;
+  place-items: center;
+  background: var(--accent-dim);
+  color: var(--signal);
   font-family: var(--font-heading), sans-serif;
-  font-weight: 700;
-  color: var(--text);
+  font-weight: 800;
 }
 
 .company {
   display: block;
   font-family: var(--font-heading), sans-serif;
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
   color: var(--text);
+}
+
+.companyAnchor:hover .company {
+  color: var(--signal);
 }
 
 .arrow {
   color: var(--faint);
-  transition: color 0.15s ease;
-}
-
-.companyLink:hover .arrow {
-  color: var(--signal);
+  font-size: 0.9em;
 }
 
 .role {
   display: block;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  color: var(--faint);
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.about {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text);
 }
 
 .highlights {
   list-style: none;
   display: grid;
   gap: 0.6rem;
-  max-width: 44rem;
+  margin-top: 1rem;
 }
 
 .highlight {
   position: relative;
   padding-left: 1.25rem;
-  font-family: var(--font-body), sans-serif;
   font-size: 0.95rem;
   line-height: 1.65;
   color: var(--muted);
@@ -163,53 +151,22 @@
   content: '';
   position: absolute;
   left: 0;
-  top: 0.8em;
-  width: 0.55rem;
-  height: 1px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   background: var(--signal);
 }
 
-.resumeLink {
-  display: inline-flex;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text);
-  text-decoration: none;
-  padding-bottom: 0.2rem;
-  border-bottom: 1px solid var(--signal);
-}
-
-.resumeLink:hover {
-  color: var(--signal);
-}
-
-@media (max-width: 720px) {
+@media (min-width: 820px) {
   .entry {
-    grid-template-columns: 1.25rem minmax(0, 1fr);
-    column-gap: 1rem;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 2rem;
+    padding: 2rem;
   }
 
   .when {
-    grid-column: 2;
-    grid-row: 1;
-    flex-direction: row;
-    align-items: center;
-    text-align: left;
-    padding-top: 0;
-    margin-bottom: 0.6rem;
-  }
-
-  .rail {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-  }
-
-  .content {
-    grid-column: 2;
-    grid-row: 2;
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

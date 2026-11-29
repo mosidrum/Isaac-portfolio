@@ -1,18 +1,27 @@
+import { Compass, GitBranch, Layers, Users } from 'lucide-react';
 import { SectionHead } from '@/components/ui';
 import styles from './HowIWork.module.css';
 
 const principles = [
   {
-    title: 'Own the ambiguous work',
-    body: 'I would rather pick up an incomplete system and make it reliable than wait for a perfect brief. AuxHR is that pattern: stabilise, then improve.'
+    icon: Compass,
+    title: 'Scope before code',
+    body: 'Business requirements become scoped features, a prioritised backlog and a phased release plan. At Sage Grey that plan is what keeps a remote team shipping on schedule.'
   },
   {
-    title: 'Ship inside a small team',
-    body: 'Shared contracts, reviewable UI, and honest scope. At Relaystack that meant contributing to operators without pretending one person built the platform.'
+    icon: Layers,
+    title: 'One contract, many clients',
+    body: 'A BFF in front of core banking, shared types and Zod schemas across a monorepo: I like one clear contract that every client can trust.'
   },
   {
-    title: 'Product judgment with the code',
-    body: 'Frontend depth, backend where the product needs it, and UX that a hiring manager or an operator can actually run. Not a demo.'
+    icon: GitBranch,
+    title: 'Own the messy parts',
+    body: 'I would rather pick up an unfinished system and make it reliable than wait for a perfect brief. AuxHR is that pattern: stabilise, then improve.'
+  },
+  {
+    icon: Users,
+    title: 'Ship as a team',
+    body: 'Bi-weekly sprints, honest code reviews, async standups. Most of my work has been fully remote, so clear writing is part of the job.'
   }
 ];
 
@@ -20,21 +29,22 @@ export const HowIWork = () => (
   <section className={styles.section} aria-labelledby="how-heading">
     <div className={styles.inner}>
       <SectionHead
-        index="03"
-        label="Principles"
+        label="How I work"
         id="how-heading"
         title={
           <>
-            Clear ownership. <span className="serif">Quiet craft.</span>
+            Clear ownership, <span className="serif">calm delivery.</span>
           </>
         }
       />
       <div className={styles.grid}>
-        {principles.map((item, index) => (
-          <article key={item.title} className={styles.card}>
-            <span className={`serif ${styles.num}`}>{String(index + 1).padStart(2, '0')}</span>
-            <h3 className={styles.title}>{item.title}</h3>
-            <p className={styles.body}>{item.body}</p>
+        {principles.map(({ icon: Icon, title, body }) => (
+          <article key={title} className={styles.card}>
+            <span className={styles.icon} aria-hidden="true">
+              <Icon size={20} />
+            </span>
+            <h3 className={styles.title}>{title}</h3>
+            <p className={styles.body}>{body}</p>
           </article>
         ))}
       </div>
