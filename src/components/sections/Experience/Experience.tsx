@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
-import { experiences, resumeUrl } from '@/data';
+import { experiences } from '@/data';
 import { BrandMark, SectionHead } from '@/components/ui';
 import styles from './Experience.module.css';
 
 const CompanyWrapper = ({ url, children }: { url?: string; children: ReactNode }) =>
   url ? (
-    <a href={url} target="_blank" rel="noopener noreferrer" className={styles.companyLink}>
+    <a href={url} target="_blank" rel="noopener noreferrer" className={`${styles.companyLink} ${styles.companyAnchor}`}>
       {children}
     </a>
   ) : (
@@ -17,7 +17,6 @@ export const Experience = () => (
   <section className={styles.section} id="experience" aria-labelledby="experience-heading">
     <div className={styles.inner}>
       <SectionHead
-        index="02"
         label="Experience"
         id="experience-heading"
         title={
@@ -25,6 +24,7 @@ export const Experience = () => (
             Five years, five teams, <span className="serif">one habit: ship.</span>
           </>
         }
+        intro="Startups and contract work, almost all of it fully remote."
       />
 
       <ol className={styles.list}>
@@ -60,14 +60,16 @@ export const Experience = () => (
                   </span>
                   <span className={styles.role}>
                     {exp.role}
-                    {exp.product ? ` · ${exp.product}` : ''}
+                    {exp.location ? ` · ${exp.location}` : ''}
                   </span>
                 </span>
               </CompanyWrapper>
 
+              {exp.about && <p className={styles.about}>{exp.about}</p>}
+
               {exp.highlights && exp.highlights.length > 0 && (
                 <ul className={styles.highlights}>
-                  {exp.highlights.map((item) => (
+                  {exp.highlights.slice(0, 3).map((item) => (
                     <li key={item} className={styles.highlight}>
                       {item}
                     </li>
@@ -78,10 +80,6 @@ export const Experience = () => (
           </li>
         ))}
       </ol>
-
-      <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className={styles.resumeLink}>
-        Download full résumé <span aria-hidden="true">→</span>
-      </a>
     </div>
   </section>
 );
