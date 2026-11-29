@@ -42,7 +42,7 @@
   margin-top: 3rem;
   padding: 1.5rem;
   background: var(--card-bg-color);
-  border-radius: 12px;
+  border-radius: var(--r-md);
   max-width: 800px;
 }
 

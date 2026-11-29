@@ -19,7 +19,7 @@
 }
 
 .empty {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-label), sans-serif;
   font-size: 0.85rem;
   color: var(--muted);
 }
@@ -40,7 +40,7 @@
   background: var(--surface);
   text-decoration: none;
   color: inherit;
-  border-radius: 4px;
+  border-radius: var(--r-lg);
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -58,7 +58,7 @@
 }
 
 .number {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-label), sans-serif;
   font-size: 0.72rem;
   color: var(--signal);
   flex-shrink: 0;
@@ -71,7 +71,7 @@
 }
 
 .title {
-  font-family: var(--font-heading), monospace;
+  font-family: var(--font-heading), sans-serif;
   font-size: clamp(1.05rem, 1.8vw, 1.3rem);
   font-weight: 600;
   color: var(--text);
@@ -100,13 +100,13 @@
 }
 
 .tag {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-label), sans-serif;
   font-size: 0.68rem;
   color: var(--signal);
   background: var(--signal-dim);
   border: 1px solid transparent;
   padding: 0.2rem 0.55rem;
-  border-radius: 4px;
+  border-radius: var(--r-lg);
   letter-spacing: 0.02em;
 }
 
@@ -120,14 +120,14 @@
 }
 
 .date {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-label), sans-serif;
   font-size: 0.68rem;
   color: var(--faint);
   white-space: nowrap;
 }
 
 .readTime {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-label), sans-serif;
   font-size: 0.68rem;
   color: var(--faint);
   white-space: nowrap;
