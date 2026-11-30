@@ -3,16 +3,15 @@ import styles from './ResumeBadge.module.css';
 
 /**
  * Floating "Get CV" badge, pinned bottom-right on every page.
- * The one way to get the CV: a direct link to the PDF in /public.
+ * The one way to get the CV: opens it on Google Drive in a new tab.
  */
 export const ResumeBadge = () => (
   <a
     href={resumeUrl}
-    download="Isaac_Ayodele_Resume.pdf"
     target="_blank"
     rel="noopener noreferrer"
-    title="Download resume"
-    aria-label="Get CV: download résumé (PDF)"
+    title="Get CV"
+    aria-label="Get CV: open résumé on Google Drive (new tab)"
     className={styles.badge}
   >
     {/* Stack of overlapping discs that slowly turns. */}
