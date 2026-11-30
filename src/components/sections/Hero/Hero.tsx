@@ -25,9 +25,6 @@ export const Hero = () => (
           sizes="(max-width: 720px) 78vw, 460px"
           className={styles.photo}
         />
-        <svg className={styles.sparkle} viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M20 0c1.6 10.4 9.6 18.4 20 20-10.4 1.6-18.4 9.6-20 20-1.6-10.4-9.6-18.4-20-20C10.4 18.4 18.4 10.4 20 0Z" />
-        </svg>
       </div>
 
       <div className={styles.titleBlock}>
