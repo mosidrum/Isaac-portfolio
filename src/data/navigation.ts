@@ -8,7 +8,8 @@ export const navItems: NavItem[] = [
   { label: 'contact', href: '#contact' }
 ];
 
-/** Self-hosted CV (public/). Served by the floating ResumeBadge on every page. */
-export const resumeUrl = '/Isaac_Ayodele_Resume.pdf';
+/** CV on Google Drive. Opened by the floating Get CV badge on every page. */
+export const resumeUrl =
+  'https://drive.google.com/file/d/1VThhNNYy3tPzaghqY6og9GNy5RcNCnKi/view?usp=sharing';
 
 export const calendlyUrl = 'https://calendly.com/mosidrum/30min';

@@ -115,7 +115,7 @@ export const CommandPalette = ({ posts }: { posts: BlogMeta[] }) => {
         }
       },
       { id: 'act-call', group: 'Actions', label: 'Book a call', hint: 'Calendly', run: external(calendlyUrl) },
-      { id: 'act-cv', group: 'Actions', label: 'Download résumé (PDF)', hint: 'PDF', run: external(resumeUrl) },
+      { id: 'act-cv', group: 'Actions', label: 'Download résumé (PDF)', hint: 'Google Drive', run: external(resumeUrl) },
       { id: 'act-gh', group: 'Actions', label: 'GitHub', hint: 'mosidrum', run: external(githubUrl) },
       { id: 'act-li', group: 'Actions', label: 'LinkedIn', run: external(linkedinUrl) },
       {
